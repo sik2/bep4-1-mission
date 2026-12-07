@@ -50,13 +50,24 @@ public class BaseInitData {
         Member user2 = memberService.findByUsername("user2").get();
         Member user3 = memberService.findByUsername("user3").get();
 
-        postService.write(new Post("title1", "content1",user1));
-        postService.write(new Post("title2", "content2",user1));
-        postService.write(new Post("title3", "content3",user1));
+        Post post1 = postService.write(new Post("title1", "content1",user1));
+        Post post2 = postService.write(new Post("title2", "content2",user1));
+        Post post3 = postService.write(new Post("title3", "content3",user1));
 
-        postService.write(new Post("title4", "content4",user2));
+        Post post4 = postService.write(new Post("title4", "content4",user2));
         postService.write(new Post("title5", "content5",user2));
 
         postService.write(new Post("title6", "content6",user3));
+
+        post1.addComment(user1, "댓글1");
+        post1.addComment(user2, "댓글2");
+        post1.addComment(user3, "댓글3");
+        post2.addComment(user2, "댓글4");
+        post2.addComment(user2, "댓글5");
+
+        post3.addComment(user3, "댓글6");
+        post3.addComment(user1, "댓글7");
+        post4.addComment(user1, "댓글8");
+
     }
 }

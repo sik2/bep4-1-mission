@@ -1,12 +1,21 @@
 package com.back.domain.post.post.entity;
 
 import com.back.domain.member.entity.Member;
+import com.back.domain.post.postComment.entity.PostComment;
 import com.back.global.entity.BaseEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static jakarta.persistence.CascadeType.PERSIST;
+import static jakarta.persistence.CascadeType.REMOVE;
+
 @Entity
 @Getter
 @NoArgsConstructor
@@ -17,9 +26,18 @@ public class Post extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     private Member author;
 
+    @OneToMany(mappedBy = "post", cascade = {PERSIST, REMOVE}, orphanRemoval = true)
+    private final List<PostComment> comments = new ArrayList<>();
+
     public Post(String title, String content, Member author) {
         this.title = title;
         this.content = content;
         this.author = author;
+    }
+
+    public PostComment addComment(Member author, String content) {
+        PostComment postComment = new PostComment(author, this,content);
+        comments.add(postComment);
+        return postComment;
     }
 }
