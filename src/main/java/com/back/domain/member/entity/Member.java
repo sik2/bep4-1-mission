@@ -1,0 +1,21 @@
+package com.back.domain.member.entity;
+
+import com.back.global.entity.BaseEntity;
+import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Getter
+@NoArgsConstructor
+public class Member extends BaseEntity {
+    private String username;
+    private String nickname;
+    private String password;
+
+    public Member(String username, String nickname, String password) {
+        this.username = username;
+        this.nickname = nickname;
+        this.password = password;
+    }
+}
