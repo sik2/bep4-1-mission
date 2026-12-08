@@ -194,7 +194,7 @@ class MissionTest {
             Member user2 = member("user2");
             int before = user2.getActivityScore();
 
-            postService.writeComment(new AddCommentDTO(user2, post(1L), "새 댓글"));
+            postService.writeComment(new AddCommentDTO(user2.getId(), post(1L), "새 댓글"));
 
             assertThat(user2.getActivityScore()).isEqualTo(before + 1);
         }
@@ -207,7 +207,7 @@ class MissionTest {
             int authorBefore = postAuthor.getActivityScore();
             int commenterBefore = commenter.getActivityScore();
 
-            postService.writeComment(new AddCommentDTO(commenter, post(1L), "새 댓글"));
+            postService.writeComment(new AddCommentDTO(commenter.getId(), post(1L), "새 댓글"));
 
             assertThat(postAuthor.getActivityScore()).isEqualTo(authorBefore);
             assertThat(commenter.getActivityScore()).isEqualTo(commenterBefore + 1);

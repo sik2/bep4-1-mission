@@ -43,7 +43,7 @@ public class Post extends BaseEntity {
     }
 
     public PostComment addComment(Member author, String content) {
-        PostComment postComment = new PostComment(author, this,content);
+        PostComment postComment = new PostComment(author, this, content);
         comments.add(postComment);
         return postComment;
     }
