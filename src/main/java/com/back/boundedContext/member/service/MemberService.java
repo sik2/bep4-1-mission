@@ -1,7 +1,7 @@
-package com.back.domain.member.service;
+package com.back.boundedContext.member.service;
 
-import com.back.domain.member.entity.Member;
-import com.back.domain.member.repository.MemberRepository;
+import com.back.boundedContext.member.entity.Member;
+import com.back.boundedContext.member.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

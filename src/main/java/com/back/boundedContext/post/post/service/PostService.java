@@ -1,14 +1,12 @@
-package com.back.domain.post.post.service;
+package com.back.boundedContext.post.post.service;
 
-import com.back.domain.member.entity.Member;
-import com.back.domain.member.type.ActivityScore;
-import com.back.domain.post.post.dto.AddCommentDTO;
-import com.back.domain.post.post.dto.WritePostDTO;
-import com.back.domain.post.post.entity.Post;
-import com.back.domain.post.post.repository.PostRepository;
-import com.back.domain.post.postComment.entity.PostComment;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import com.back.boundedContext.member.entity.Member;
+import com.back.boundedContext.member.type.ActivityScore;
+import com.back.boundedContext.post.post.dto.AddCommentDTO;
+import com.back.boundedContext.post.post.dto.WritePostDTO;
+import com.back.boundedContext.post.post.entity.Post;
+import com.back.boundedContext.post.post.repository.PostRepository;
+import com.back.boundedContext.post.postComment.entity.PostComment;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

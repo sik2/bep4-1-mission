@@ -1,6 +1,6 @@
-package com.back.domain.post.post.dto;
+package com.back.boundedContext.post.post.dto;
 
-import com.back.domain.member.entity.Member;
+import com.back.boundedContext.member.entity.Member;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

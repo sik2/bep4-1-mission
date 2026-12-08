@@ -1,8 +1,8 @@
-package com.back.domain.post.post.entity;
+package com.back.boundedContext.post.post.entity;
 
-import com.back.domain.member.entity.Member;
-import com.back.domain.post.post.dto.WritePostDTO;
-import com.back.domain.post.postComment.entity.PostComment;
+import com.back.boundedContext.member.entity.Member;
+import com.back.boundedContext.post.post.dto.WritePostDTO;
+import com.back.boundedContext.post.postComment.entity.PostComment;
 import com.back.global.entity.BaseEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
