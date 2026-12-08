@@ -18,10 +18,12 @@ public class MemberService {
         return memberRepository.save(member);
     }
 
+    @Transactional(readOnly = true)
     public long count() {
         return memberRepository.count();
     }
 
+    @Transactional(readOnly = true)
     public Optional<Member> findByUsername(String name) {
         return memberRepository.findByUsername(name);
     }

@@ -1,6 +1,7 @@
 package com.back.domain.post.post.entity;
 
 import com.back.domain.member.entity.Member;
+import com.back.domain.post.post.dto.WritePostDTO;
 import com.back.domain.post.postComment.entity.PostComment;
 import com.back.global.entity.BaseEntity;
 import jakarta.persistence.Entity;
@@ -33,6 +34,12 @@ public class Post extends BaseEntity {
         this.title = title;
         this.content = content;
         this.author = author;
+    }
+
+    public Post(WritePostDTO dto) {
+        this.title = dto.title();
+        this.content = dto.content();
+        this.author = dto.author();
     }
 
     public PostComment addComment(Member author, String content) {

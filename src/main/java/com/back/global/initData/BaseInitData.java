@@ -2,6 +2,8 @@ package com.back.global.initData;
 
 import com.back.domain.member.entity.Member;
 import com.back.domain.member.service.MemberService;
+import com.back.domain.post.post.dto.AddCommentDTO;
+import com.back.domain.post.post.dto.WritePostDTO;
 import com.back.domain.post.post.entity.Post;
 import com.back.domain.post.post.service.PostService;
 import lombok.RequiredArgsConstructor;
@@ -50,24 +52,23 @@ public class BaseInitData {
         Member user2 = memberService.findByUsername("user2").get();
         Member user3 = memberService.findByUsername("user3").get();
 
-        Post post1 = postService.write(new Post("title1", "content1",user1));
-        Post post2 = postService.write(new Post("title2", "content2",user1));
-        Post post3 = postService.write(new Post("title3", "content3",user1));
 
-        Post post4 = postService.write(new Post("title4", "content4",user2));
-        postService.write(new Post("title5", "content5",user2));
+        Post post1 = postService.write(new WritePostDTO(user1, "title1", "content1"));
+        Post post2 = postService.write(new WritePostDTO(user1, "title2", "content2"));
+        Post post3 = postService.write(new WritePostDTO(user1, "title3", "content3"));
+        Post post4 = postService.write(new WritePostDTO(user2, "title4", "content4"));
 
-        postService.write(new Post("title6", "content6",user3));
+        postService.write(new WritePostDTO(user2, "title5", "content5"));
+        postService.write(new WritePostDTO(user3, "title6", "content6"));
 
-        post1.addComment(user1, "댓글1");
-        post1.addComment(user2, "댓글2");
-        post1.addComment(user3, "댓글3");
-        post2.addComment(user2, "댓글4");
-        post2.addComment(user2, "댓글5");
+        postService.writeComment(new AddCommentDTO(user1, post1, "댓글1"));
+        postService.writeComment(new AddCommentDTO(user2, post1, "댓글2"));
+        postService.writeComment(new AddCommentDTO(user3, post1, "댓글3"));
+        postService.writeComment(new AddCommentDTO(user2, post2, "댓글4"));
+        postService.writeComment(new AddCommentDTO(user2, post2, "댓글5"));
 
-        post3.addComment(user3, "댓글6");
-        post3.addComment(user1, "댓글7");
-        post4.addComment(user1, "댓글8");
-
+        postService.writeComment(new AddCommentDTO(user3, post3, "댓글6"));
+        postService.writeComment(new AddCommentDTO(user1, post3, "댓글7"));
+        postService.writeComment(new AddCommentDTO(user1, post4, "댓글8"));
     }
 }

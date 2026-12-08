@@ -1,5 +1,6 @@
 package com.back.domain.member.entity;
 
+import com.back.domain.member.type.ActivityScore;
 import com.back.global.entity.BaseEntity;
 import jakarta.persistence.Entity;
 import lombok.Getter;
@@ -12,10 +13,16 @@ public class Member extends BaseEntity {
     private String username;
     private String nickname;
     private String password;
+    private int activityScore;
 
     public Member(String username, String nickname, String password) {
         this.username = username;
         this.nickname = nickname;
         this.password = password;
+    }
+
+    public int increaseActivityScore(ActivityScore type) {
+        activityScore += type.getScore();
+        return activityScore;
     }
 }
