@@ -1,7 +1,7 @@
 package com.back.boundedContext.post.app;
 
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.app.MemberService;
+import com.back.boundedContext.member.app.MemberFacade;
 import com.back.shared.post.event.PostCommentWrittenEvent;
 import com.back.shared.post.event.PostWrittenEvent;
 import com.back.boundedContext.post.dto.AddCommentDTO;
@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class PostService {
     private final PostRepository postRepository;
     private final ApplicationEventPublisher eventPublisher;
-    private final MemberService memberService;
+    private final MemberFacade memberFacade;
 
     @Transactional
     public Post write(WritePostDTO dto) {
@@ -37,7 +37,7 @@ public class PostService {
     @Transactional
     public PostComment writeComment(AddCommentDTO dto) {
         Post post = dto.post();
-        Member author = memberService.findById(dto.memberId())
+        Member author = memberFacade.findById(dto.memberId())
                 .orElseThrow(() -> new IllegalArgumentException("not found member"));
         PostComment newComment = post.addComment(author, dto.content());
 

@@ -12,14 +12,13 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class MemberService {
+public class MemberFacade {
     private final MemberRepository memberRepository;
-
-
+    private final MemberJoinUseCase joinUseCase;
+    private final MemberIncreaseActivityScoreUseCase increaseActivityScoreUseCase;
     @Transactional
     public Member join(JoinMemberDTO dto) {
-        Member newMember = new Member(dto);
-        return memberRepository.save(newMember);
+        return joinUseCase.join(dto);
     }
 
     @Transactional(readOnly = true)
@@ -39,8 +38,6 @@ public class MemberService {
 
     @Transactional
     public void increaseActivityScore(long memberId, ActivityScore type) {
-        Member member = memberRepository.findById(memberId)
-                .orElseThrow(() -> new IllegalArgumentException("Member not found"));
-        member.increaseActivityScore(type);
+        increaseActivityScoreUseCase.increaseActivityScore(memberId, type);
     }
 }

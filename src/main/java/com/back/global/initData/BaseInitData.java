@@ -2,7 +2,7 @@ package com.back.global.initData;
 
 import com.back.boundedContext.member.dto.JoinMemberDTO;
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.app.MemberService;
+import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.post.dto.AddCommentDTO;
 import com.back.boundedContext.post.dto.WritePostDTO;
 import com.back.boundedContext.post.domain.Post;
@@ -23,7 +23,7 @@ public class BaseInitData {
     @Lazy
     private BaseInitData self;
 
-    private final MemberService memberService;
+    private final MemberFacade memberFacade;
     private final PostService postService;
 
     @Bean
@@ -36,22 +36,22 @@ public class BaseInitData {
 
     @Transactional
     public void createMember() {
-        if (memberService.count() > 0) return;
+        if (memberFacade.count() > 0) return;
 
-        memberService.join(new JoinMemberDTO("system", "시스템", "1234"));
-        memberService.join(new JoinMemberDTO("holding", "홀딩", "1234"));
-        memberService.join(new JoinMemberDTO("admin", "관리자", "1234"));
-        memberService.join(new JoinMemberDTO("user1", "사용자1", "1234"));
-        memberService.join(new JoinMemberDTO("user2", "사용자2", "1234"));
-        memberService.join(new JoinMemberDTO("user3", "사용자3", "1234"));
+        memberFacade.join(new JoinMemberDTO("system", "시스템", "1234"));
+        memberFacade.join(new JoinMemberDTO("holding", "홀딩", "1234"));
+        memberFacade.join(new JoinMemberDTO("admin", "관리자", "1234"));
+        memberFacade.join(new JoinMemberDTO("user1", "사용자1", "1234"));
+        memberFacade.join(new JoinMemberDTO("user2", "사용자2", "1234"));
+        memberFacade.join(new JoinMemberDTO("user3", "사용자3", "1234"));
     }
 
     @Transactional
     public void createPost() {
         if (postService.count() > 0) return;
-        Member user1 = memberService.findByUsername("user1").get();
-        Member user2 = memberService.findByUsername("user2").get();
-        Member user3 = memberService.findByUsername("user3").get();
+        Member user1 = memberFacade.findByUsername("user1").get();
+        Member user2 = memberFacade.findByUsername("user2").get();
+        Member user3 = memberFacade.findByUsername("user3").get();
 
 
         Post post1 = postService.write(new WritePostDTO(user1, "title1", "content1"));
