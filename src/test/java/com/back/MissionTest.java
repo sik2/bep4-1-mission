@@ -7,7 +7,7 @@ import com.back.boundedContext.post.dto.AddCommentDTO;
 import com.back.boundedContext.post.dto.WritePostDTO;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
-import com.back.boundedContext.post.app.PostService;
+import com.back.boundedContext.post.app.PostFacade;
 import com.back.boundedContext.post.domain.PostComment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -34,7 +34,7 @@ class MissionTest {
     PostRepository postRepository;
 
     @Autowired
-    PostService postService;
+    PostFacade postFacade;
 
     private Member member(String username) {
         return memberRepository.findByUsername(username).orElseThrow();
@@ -183,7 +183,7 @@ class MissionTest {
             Member user1 = member("user1");
             int before = user1.getActivityScore();
 
-            postService.write(new WritePostDTO(user1, "새 글", "새 내용"));
+            postFacade.write(new WritePostDTO(user1, "새 글", "새 내용"));
 
             assertThat(user1.getActivityScore()).isEqualTo(before + 3);
         }
@@ -194,7 +194,7 @@ class MissionTest {
             Member user2 = member("user2");
             int before = user2.getActivityScore();
 
-            postService.writeComment(new AddCommentDTO(user2.getId(), post(1L), "새 댓글"));
+            postFacade.writeComment(new AddCommentDTO(user2.getId(), post(1L), "새 댓글"));
 
             assertThat(user2.getActivityScore()).isEqualTo(before + 1);
         }
@@ -207,7 +207,7 @@ class MissionTest {
             int authorBefore = postAuthor.getActivityScore();
             int commenterBefore = commenter.getActivityScore();
 
-            postService.writeComment(new AddCommentDTO(commenter.getId(), post(1L), "새 댓글"));
+            postFacade.writeComment(new AddCommentDTO(commenter.getId(), post(1L), "새 댓글"));
 
             assertThat(postAuthor.getActivityScore()).isEqualTo(authorBefore);
             assertThat(commenter.getActivityScore()).isEqualTo(commenterBefore + 1);

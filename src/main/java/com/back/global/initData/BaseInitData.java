@@ -6,7 +6,7 @@ import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.post.dto.AddCommentDTO;
 import com.back.boundedContext.post.dto.WritePostDTO;
 import com.back.boundedContext.post.domain.Post;
-import com.back.boundedContext.post.app.PostService;
+import com.back.boundedContext.post.app.PostFacade;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;
@@ -24,7 +24,7 @@ public class BaseInitData {
     private BaseInitData self;
 
     private final MemberFacade memberFacade;
-    private final PostService postService;
+    private final PostFacade postFacade;
 
     @Bean
     ApplicationRunner baseInitDataApplicationRunner() {
@@ -48,28 +48,28 @@ public class BaseInitData {
 
     @Transactional
     public void createPost() {
-        if (postService.count() > 0) return;
+        if (postFacade.count() > 0) return;
         Member user1 = memberFacade.findByUsername("user1").get();
         Member user2 = memberFacade.findByUsername("user2").get();
         Member user3 = memberFacade.findByUsername("user3").get();
 
 
-        Post post1 = postService.write(new WritePostDTO(user1, "title1", "content1"));
-        Post post2 = postService.write(new WritePostDTO(user1, "title2", "content2"));
-        Post post3 = postService.write(new WritePostDTO(user1, "title3", "content3"));
-        Post post4 = postService.write(new WritePostDTO(user2, "title4", "content4"));
+        Post post1 = postFacade.write(new WritePostDTO(user1, "title1", "content1"));
+        Post post2 = postFacade.write(new WritePostDTO(user1, "title2", "content2"));
+        Post post3 = postFacade.write(new WritePostDTO(user1, "title3", "content3"));
+        Post post4 = postFacade.write(new WritePostDTO(user2, "title4", "content4"));
 
-        postService.write(new WritePostDTO(user2, "title5", "content5"));
-        postService.write(new WritePostDTO(user3, "title6", "content6"));
+        postFacade.write(new WritePostDTO(user2, "title5", "content5"));
+        postFacade.write(new WritePostDTO(user3, "title6", "content6"));
 
-        postService.writeComment(new AddCommentDTO(user1.getId(), post1, "댓글1"));
-        postService.writeComment(new AddCommentDTO(user2.getId(), post1, "댓글2"));
-        postService.writeComment(new AddCommentDTO(user3.getId(), post1, "댓글3"));
-        postService.writeComment(new AddCommentDTO(user2.getId(), post2, "댓글4"));
-        postService.writeComment(new AddCommentDTO(user2.getId(), post2, "댓글5"));
+        postFacade.writeComment(new AddCommentDTO(user1.getId(), post1, "댓글1"));
+        postFacade.writeComment(new AddCommentDTO(user2.getId(), post1, "댓글2"));
+        postFacade.writeComment(new AddCommentDTO(user3.getId(), post1, "댓글3"));
+        postFacade.writeComment(new AddCommentDTO(user2.getId(), post2, "댓글4"));
+        postFacade.writeComment(new AddCommentDTO(user2.getId(), post2, "댓글5"));
 
-        postService.writeComment(new AddCommentDTO(user3.getId(), post3, "댓글6"));
-        postService.writeComment(new AddCommentDTO(user1.getId(), post3, "댓글7"));
-        postService.writeComment(new AddCommentDTO(user1.getId(), post4, "댓글8"));
+        postFacade.writeComment(new AddCommentDTO(user3.getId(), post3, "댓글6"));
+        postFacade.writeComment(new AddCommentDTO(user1.getId(), post3, "댓글7"));
+        postFacade.writeComment(new AddCommentDTO(user1.getId(), post4, "댓글8"));
     }
 }
