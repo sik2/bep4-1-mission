@@ -1,7 +1,6 @@
-package com.back.boundedContext.member.entity;
+package com.back.boundedContext.member.domain;
 
 import com.back.boundedContext.member.dto.JoinMemberDTO;
-import com.back.boundedContext.member.type.ActivityScore;
 import com.back.global.entity.BaseEntity;
 import jakarta.persistence.Entity;
 import lombok.Getter;

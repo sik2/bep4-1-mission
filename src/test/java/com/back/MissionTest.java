@@ -1,14 +1,14 @@
 package com.back;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.repository.MemberRepository;
-import com.back.boundedContext.member.type.ActivityScore;
-import com.back.boundedContext.post.post.dto.AddCommentDTO;
-import com.back.boundedContext.post.post.dto.WritePostDTO;
-import com.back.boundedContext.post.post.entity.Post;
-import com.back.boundedContext.post.post.repository.PostRepository;
-import com.back.boundedContext.post.post.service.PostService;
-import com.back.boundedContext.post.postComment.entity.PostComment;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.out.MemberRepository;
+import com.back.boundedContext.member.domain.ActivityScore;
+import com.back.boundedContext.post.dto.AddCommentDTO;
+import com.back.boundedContext.post.dto.WritePostDTO;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.out.PostRepository;
+import com.back.boundedContext.post.app.PostService;
+import com.back.boundedContext.post.domain.PostComment;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

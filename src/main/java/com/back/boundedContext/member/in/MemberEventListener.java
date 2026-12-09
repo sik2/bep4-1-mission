@@ -1,9 +1,9 @@
-package com.back.boundedContext.member.event;
+package com.back.boundedContext.member.in;
 
-import com.back.boundedContext.member.service.MemberService;
-import com.back.boundedContext.member.type.ActivityScore;
-import com.back.boundedContext.post.event.PostCommentWrittenEvent;
-import com.back.boundedContext.post.event.PostWrittenEvent;
+import com.back.boundedContext.member.app.MemberService;
+import com.back.boundedContext.member.domain.ActivityScore;
+import com.back.shared.post.event.PostCommentWrittenEvent;
+import com.back.shared.post.event.PostWrittenEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;

@@ -1,14 +1,14 @@
-package com.back.boundedContext.post.post.service;
+package com.back.boundedContext.post.app;
 
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
-import com.back.boundedContext.post.event.PostCommentWrittenEvent;
-import com.back.boundedContext.post.event.PostWrittenEvent;
-import com.back.boundedContext.post.post.dto.AddCommentDTO;
-import com.back.boundedContext.post.post.dto.WritePostDTO;
-import com.back.boundedContext.post.post.entity.Post;
-import com.back.boundedContext.post.post.repository.PostRepository;
-import com.back.boundedContext.post.postComment.entity.PostComment;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.app.MemberService;
+import com.back.shared.post.event.PostCommentWrittenEvent;
+import com.back.shared.post.event.PostWrittenEvent;
+import com.back.boundedContext.post.dto.AddCommentDTO;
+import com.back.boundedContext.post.dto.WritePostDTO;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.out.PostRepository;
+import com.back.boundedContext.post.domain.PostComment;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;

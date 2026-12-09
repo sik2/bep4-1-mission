@@ -1,12 +1,12 @@
 package com.back.global.initData;
 
 import com.back.boundedContext.member.dto.JoinMemberDTO;
-import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.member.service.MemberService;
-import com.back.boundedContext.post.post.dto.AddCommentDTO;
-import com.back.boundedContext.post.post.dto.WritePostDTO;
-import com.back.boundedContext.post.post.entity.Post;
-import com.back.boundedContext.post.post.service.PostService;
+import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.app.MemberService;
+import com.back.boundedContext.post.dto.AddCommentDTO;
+import com.back.boundedContext.post.dto.WritePostDTO;
+import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.app.PostService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;

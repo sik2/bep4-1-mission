@@ -1,4 +1,4 @@
-package com.back.boundedContext.member.type;
+package com.back.boundedContext.member.domain;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
