@@ -2,6 +2,7 @@ package com.back.boundedContext.post.app;
 
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.app.MemberFacade;
+import com.back.global.rsData.RsData;
 import com.back.shared.post.event.PostCommentWrittenEvent;
 import com.back.shared.post.event.PostWrittenEvent;
 import com.back.boundedContext.post.dto.AddCommentDTO;
@@ -23,7 +24,7 @@ public class PostFacade {
     private final PostCommentWriteUseCase commentWriteUseCase;
 
     @Transactional
-    public Post write(WritePostDTO dto) {
+    public RsData<Post> write(WritePostDTO dto) {
         return writeUseCase.write(dto);
     }
 

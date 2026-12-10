@@ -54,10 +54,10 @@ public class BaseInitData {
         Member user3 = memberFacade.findByUsername("user3").get();
 
 
-        Post post1 = postFacade.write(new WritePostDTO(user1, "title1", "content1"));
-        Post post2 = postFacade.write(new WritePostDTO(user1, "title2", "content2"));
-        Post post3 = postFacade.write(new WritePostDTO(user1, "title3", "content3"));
-        Post post4 = postFacade.write(new WritePostDTO(user2, "title4", "content4"));
+        Post post1 = postFacade.write(new WritePostDTO(user1, "title1", "content1")).getData();
+        Post post2 = postFacade.write(new WritePostDTO(user1, "title2", "content2")).getData();
+        Post post3 = postFacade.write(new WritePostDTO(user1, "title3", "content3")).getData();
+        Post post4 = postFacade.write(new WritePostDTO(user2, "title4", "content4")).getData();
 
         postFacade.write(new WritePostDTO(user2, "title5", "content5"));
         postFacade.write(new WritePostDTO(user3, "title6", "content6"));
