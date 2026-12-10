@@ -7,7 +7,9 @@ import com.back.boundedContext.post.dto.AddCommentDTO;
 import com.back.boundedContext.post.dto.WritePostDTO;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.app.PostFacade;
+import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +17,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Configuration
 @RequiredArgsConstructor
 public class BaseInitData {
@@ -54,7 +57,10 @@ public class BaseInitData {
         Member user3 = memberFacade.findByUsername("user3").get();
 
 
-        Post post1 = postFacade.write(new WritePostDTO(user1, "title1", "content1")).getData();
+        RsData<Post> post1RsData = postFacade.write(new WritePostDTO(user1, "title1", "content1"));
+        log.info("post1RsData:{}", post1RsData.getMsg());
+
+        Post post1 = post1RsData.getData();
         Post post2 = postFacade.write(new WritePostDTO(user1, "title2", "content2")).getData();
         Post post3 = postFacade.write(new WritePostDTO(user1, "title3", "content3")).getData();
         Post post4 = postFacade.write(new WritePostDTO(user2, "title4", "content4")).getData();
