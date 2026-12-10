@@ -1,7 +1,7 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.app.MemberFacade;
-import com.back.boundedContext.member.domain.ActivityScore;
+import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.shared.post.event.PostCommentWrittenEvent;
 import com.back.shared.post.event.PostWrittenEvent;
 import lombok.RequiredArgsConstructor;
@@ -15,11 +15,11 @@ public class MemberEventListener {
 
     @EventListener
     public void handle(PostWrittenEvent event) {
-        memberFacade.increaseActivityScore(event.authorId(), ActivityScore.WRITE_POST);
+        memberFacade.increaseActivityScore(event.authorId(), MemberPolicy.ActivityScore.WRITE_POST);
     }
 
     @EventListener
     public void handle(PostCommentWrittenEvent event) {
-        memberFacade.increaseActivityScore(event.authorId(), ActivityScore.WRITE_COMMENT);
+        memberFacade.increaseActivityScore(event.authorId(), MemberPolicy.ActivityScore.WRITE_COMMENT);
     }
 }

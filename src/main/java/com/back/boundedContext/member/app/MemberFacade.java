@@ -1,9 +1,9 @@
 package com.back.boundedContext.member.app;
 
+import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.member.dto.JoinMemberDTO;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
-import com.back.boundedContext.member.domain.ActivityScore;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,7 +37,7 @@ public class MemberFacade {
     }
 
     @Transactional
-    public void increaseActivityScore(long memberId, ActivityScore type) {
+    public void increaseActivityScore(long memberId, MemberPolicy.ActivityScore type) {
         increaseActivityScoreUseCase.increaseActivityScore(memberId, type);
     }
 }

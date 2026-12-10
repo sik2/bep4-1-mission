@@ -1,8 +1,8 @@
 package com.back;
 
 import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.member.out.MemberRepository;
-import com.back.boundedContext.member.domain.ActivityScore;
 import com.back.boundedContext.post.dto.AddCommentDTO;
 import com.back.boundedContext.post.dto.WritePostDTO;
 import com.back.boundedContext.post.domain.Post;
@@ -173,8 +173,8 @@ class MissionTest {
         @Test
         @DisplayName("ActivityScore : 글 작성 3점, 댓글 작성 1점")
         void activityScoreEnum() {
-            assertThat(ActivityScore.WRITE_POST.getScore()).isEqualTo(3);
-            assertThat(ActivityScore.WRITE_COMMENT.getScore()).isEqualTo(1);
+            assertThat(MemberPolicy.ActivityScore.WRITE_POST.getScore()).isEqualTo(3);
+            assertThat(MemberPolicy.ActivityScore.WRITE_COMMENT.getScore()).isEqualTo(1);
         }
 
         @Test

@@ -30,7 +30,7 @@ public class Member extends BaseEntity {
         );
     }
 
-    public void increaseActivityScore(ActivityScore type) {
+    public void increaseActivityScore(MemberPolicy.ActivityScore type) {
         activityScore += type.getScore();
     }
 }
