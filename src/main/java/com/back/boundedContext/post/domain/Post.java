@@ -4,10 +4,7 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.dto.WritePostDTO;
 import com.back.boundedContext.post.domain.PostComment;
 import com.back.global.entity.BaseEntity;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -18,6 +15,7 @@ import static jakarta.persistence.CascadeType.PERSIST;
 import static jakarta.persistence.CascadeType.REMOVE;
 
 @Entity
+@Table(name = "POST_POST")
 @Getter
 @NoArgsConstructor
 public class Post extends BaseEntity {

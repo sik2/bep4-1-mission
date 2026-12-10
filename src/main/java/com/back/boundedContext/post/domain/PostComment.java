@@ -6,10 +6,12 @@ import com.back.global.entity.BaseEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Table(name = "POST_POST_COMMENT")
 @Getter
 @NoArgsConstructor
 public class PostComment extends BaseEntity {

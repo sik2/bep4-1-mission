@@ -3,10 +3,12 @@ package com.back.boundedContext.member.domain;
 import com.back.boundedContext.member.dto.JoinMemberDTO;
 import com.back.global.entity.BaseEntity;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Table(name = "MEMBER_MEMBER")
 @Getter
 @NoArgsConstructor
 public class Member extends BaseEntity {
