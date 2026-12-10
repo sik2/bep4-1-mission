@@ -4,6 +4,7 @@ import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.member.dto.JoinMemberDTO;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.out.MemberRepository;
+import com.back.global.rsData.RsData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,8 +17,9 @@ public class MemberFacade {
     private final MemberRepository memberRepository;
     private final MemberJoinUseCase joinUseCase;
     private final MemberIncreaseActivityScoreUseCase increaseActivityScoreUseCase;
+
     @Transactional
-    public Member join(JoinMemberDTO dto) {
+    public RsData<Member> join(JoinMemberDTO dto) {
         return joinUseCase.join(dto);
     }
 
