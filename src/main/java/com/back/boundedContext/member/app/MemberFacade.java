@@ -17,6 +17,7 @@ public class MemberFacade {
     private final MemberRepository memberRepository;
     private final MemberJoinUseCase joinUseCase;
     private final MemberIncreaseActivityScoreUseCase increaseActivityScoreUseCase;
+    private final MemberPolicy memberPolicy;
 
     @Transactional
     public RsData<Member> join(JoinMemberDTO dto) {
@@ -41,5 +42,12 @@ public class MemberFacade {
     @Transactional
     public void increaseActivityScore(long memberId, MemberPolicy.ActivityScore type) {
         increaseActivityScoreUseCase.increaseActivityScore(memberId, type);
+    }
+
+
+
+    public String getRandomSecureTip() {
+        return "비밀번호의 유효기간은 %d일 입니다."
+                .formatted(memberPolicy.getNeedToChangePasswordDays());
     }
 }
